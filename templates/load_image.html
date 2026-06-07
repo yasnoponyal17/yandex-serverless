@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Загрузка изображения</title>
+    <script>
+        // Функция автоматического заполнения текстового поля именем выбранного файла
+        function autoFillName(input) {
+            const nameInput = document.getElementById('image_name');
+            if (input.files && input.files[0] && !nameInput.value) {
+                nameInput.value = input.files[0].name;
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <h2>Загрузить готовое изображение (/load_image)</h2>
+
+    {% if error_message %}
+    <p style="color: red; font-weight: bold;">{{ error_message }}</p>
+    {% endif %}
+
+    <form method="POST" action="/load_image" enctype="multipart/form-data">
+        <label>Выберите файл:
+            <input type="file" name="image_file" accept="image/*" onchange="autoFillName(this)" required>
+        </label><br><br>
+
+        <label>Название для сохранения (опционально):
+            <input type="text" id="image_name" name="image_name" placeholder="Оставьте пустым для автозаполнения">
+        </label><br><br>
+
+        <button type="submit">Загрузить в систему</button>
+    </form>
+    <br>
+    <hr>
+    <a href="/images">Вернуться в галерею</a>
+</body>
+
+</html>

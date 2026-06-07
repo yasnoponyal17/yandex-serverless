@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Галерея изображений</title>
+    <style>
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .image-card {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            background-color: #f9f9f9;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .image-card img {
+            max-width: 180px;
+            max-height: 180px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 10px auto;
+        }
+
+        .image-card span {
+            font-family: monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Галерея изображений плиточкой (/images)</h2>
+    <p>
+        <a href="/makeimage">Перейти к генератору картинок</a> |
+        <a href="/load_image">Загрузить новый файл</a>
+    </p>
+    <hr>
+
+    <div class="gallery-grid">
+        {% for img_name in images %}
+        <div class="image-card">
+            <img src="/storage/{{ img_name }}" alt="{{ img_name }}">
+            <span>{{ img_name }}</span>
+        </div>
+        {% else %}
+        <p>В галерее пока пусто. Сгенерируйте в формате POST-формы или загрузите файл!</p>
+        {% endfor %}
+    </div>
+</body>
+
+</html>

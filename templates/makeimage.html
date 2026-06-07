@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Создать изображение</title>
+</head>
+
+<body>
+    <h2>Генератор изображений (/makeimage)</h2>
+
+    {% if message %}
+    <p style="color: red; font-weight: bold;">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST" action="/makeimage" enctype="application/x-www-form-urlencoded">
+        <label>Ширина (width): <input type="number" name="width" required></label><br><br>
+        <label>Высота (height): <input type="number" name="height" required></label><br><br>
+        <label>Текст на картинке: <input type="text" name="text" required></label><br><br>
+        <button type="submit">Сгенерировать JPG</button>
+    </form>
+    <br>
+    <hr>
+    <a href="/images">Посмотреть галерею сохраненных изображений</a>
+</body>
+
+</html>
